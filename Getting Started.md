@@ -38,7 +38,7 @@ This bot's configuration is .ENV based. That means every setting is to be config
 1. For Docker: Place the .env file in the top level, next to the docker-compose.yml and Dockerfile. So that's `./.env`.
 2. If running the bot locally: Place the .env file in the bot's data folder. So that's `./clanbotjas/data/.env`.
 
-#### An example .env
+### An example .env
 ```env
 # General Bot settings
 # BOT Login Token
@@ -89,14 +89,14 @@ POLL_FONT_BOLD = Helvetica-Bold-Font.ttf
 POLL_FONT_SCALE = 10
 ```
 
-### Text-Channel subscriptions (SelfRole) config
+## Text-Channel subscriptions (SelfRole) config
 The bot requires a configuration file (JSON) to know which role is bound to which text-channel. We've supplied an example in `./clanbotjas/data/menu.json.example`.
 > Note, if you are running with the container option, please populate this file in the container's volume before starting the bot.
 
 - The first level defines the Catergories where text-channels are in.
 - The second level defines the text-channels and their roles within the category.
 
-#### An example menu.json
+### An example menu.json
 In the example we have two categories, `Games` and `Chatrooms`. Each category has two channels joined by a role. If any of these channels and/or roles don't exist when the bot is started, they will be automatically created. Further administration can be done from within Discord and will be saved to menu.json by the bot.
 ```json
 [
