@@ -1,6 +1,7 @@
 ## Contents
-1. 
-2. 
+1. [Discord Developer Portal](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#discord-developer-portal)
+2. [Configure the bot .env](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#configure-the-bot-env)
+3. [Running the bot in Docker](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-in-docker)
 
 ## Discord Developer Portal
 One of the first steps to do before you even get started:
