@@ -1,7 +1,11 @@
 ## Contents
 
-1.
-2.
+1. [Voice Auto Scaler](https://github.com/ClanBadJas/ClanBotJas/wiki/Functions#voice-auto-scaler)
+2. [Voice Auto Rename](https://github.com/ClanBadJas/ClanBotJas/wiki/Functions#voice-auto-rename)
+3. [Role Bot Channel Settings (self-role)](https://github.com/ClanBadJas/ClanBotJas/wiki/Functions#role-bot-channel-settings-self-role)
+4. [Auto Role](https://github.com/ClanBadJas/ClanBotJas/wiki/Functions#auto-role)
+5. [New Purge After option](https://github.com/ClanBadJas/ClanBotJas/wiki/Functions#new-purge-after-option)
+6. [Generic commands](https://github.com/ClanBadJas/ClanBotJas/wiki/Functions#generic-commands)
 
 
 ## Voice Auto Scaler
@@ -24,7 +28,7 @@ VOICE_CHANNEL_DEFAULT_NAME = 'Voice Channel'
 ![AutoRename](https://github.com/ClanBadJas/ClanBotJas/blob/master/docs/screenshots/AutoRename.png)
 On top of the above Voice Auto Scaler functionality, the bot is also built to reflect the activity which has the majority amongst the users in the Voice Channel. For example, if three users are in a Voice Channel and two of them are playing the game Factorio, the channel name will change to "Factorio". In a 50-50 situation, a random user activity will be selected. When all users disconnect, the Voice Channel name will automatically be reset to the default name specified in the `.env` with the `VOICE_CHANNEL_DEFAULT_NAME` variable.
 
-## Role Bot - Text Channel subscriptions (self-role)
+## Role Bot Channel Settings (self-role)
 ![RoleBot](https://github.com/ClanBadJas/ClanBotJas/blob/master/docs/screenshots/RoleBot.png)
 Our community has created a fairly extensive list of Text Channels with specific subjects. To avoid clutter and allow users to see only what they want to see, the Text Channel subscription service has been created. Users can visit a designated Text Channel to see all available Text Channels to enable/disable for themselves. This is all done with Buttons that toggle roles on the user, a simple click or tap on the Buttons will configure the user's view in the Discord Client.
 
