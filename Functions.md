@@ -14,7 +14,7 @@
 The Voice Auto Scaler functionality of this bot keeps an eye on a specific Voice Channel Category in the Discord server and makes sure there is always an empty Voice Channel available to use. When a user joins an empty Voice Channel, the bot creates a new Voice Channel to be available for other users that want their own Voice Channel. When users leave a Voice Channel, the extra Voice Channel will be removed automatically, to eventually get back to a single empty Voice Channel. The AutoScaler functionality works on a clone Voice Channel basis, if the server is boosted and has access to higher quality bitrates make sure the first Voice Channel is configured to use the premium settings, all Voice Channels created by the Voice Auto Scaler will use these settings.
 
 The Voice Auto Scaler can be configured with the following .env variables:
-```
+```env
 # Voice Auto Scaler settings
 # Enable or Disable Voice Auto Scaler, true/false
 VOICE_SCALER_ENABLE = true
@@ -39,7 +39,7 @@ To ease on management tasks, ClanBotJas can create new Text Channels, correspond
 On start, Role Bot will walk through the configuration and will create all Text Channels and Roles in the server if they don't already exist. This can help during the initial setup, create the config file (`data/menu.json`) with all required Text Channels and Roles before starting the bot. Existing entries will not be adjusted and are skipped to avoid destruction to the Discord server.
 
 The Role Bot can be configured using the following .env variables:
-```
+```env
 # Self-Role text channel subscription settings
 # Enable or Disable Self-Role channel subscriptions, true/false
 ROLEBOT_ENABLE = true
@@ -53,7 +53,7 @@ ROLEBOT_SETTINGS_CHANNEL = 885965370068838858
 The Auto Role functionality is fairly simple. Whenever a new member joins the Discord server, the bot will add a pre-configured role or set of roles to the user. This allows for more granular behaviour in combination with the Role Bot, for example, assigning default Text Channel roles which can be de-activated through the Role Bot later on if the user wishes to do so. Obviously, there are a lot more use-cases, like giving everyone the moderator role just because you can! (Not recommended...)
 
 The Auto Role can be configured using the following .env variables:
-```
+```env
 # Auto-Role settings
 # Enable or Disable Auto-Role, true/false
 AUTO_ROLE_ENABLE = true
@@ -67,7 +67,7 @@ AUTO_ROLES = Enrolled,Fun,tf2
 ClanBotJas has the ability to set up Polls using the interative drop-down menu's and generate a fancy image showing the results when the poll is closed. A tally is kept current in an embed to see the vote count. As soon as the poll closes, the embed is frozen and shows the final counts. Up to 10 voting options can be set and the polls can be configured in "Percentage" or "Cumulative" mode. In "Percentage" mode, all options together add up to 100%, used for gauging interest and finding a single best option/winner. "Cumulative" mode gathers interest per option and shows what percent of users chose that option, usually people are allowed to choose multiple options and the outcome can have multiple winners.
 
 The Poll settings can be configured using the following .env variables:
-```
+```env
 # Poll settings
 # Enable or Disable Polls, true/false
 POLL_ENABLE = false
