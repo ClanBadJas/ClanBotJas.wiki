@@ -1,7 +1,12 @@
 ## Contents
 1. [Discord Developer Portal](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#discord-developer-portal)
 2. [Configure the bot .env](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#configure-the-bot-env)
-3. [Running the bot in Docker](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-in-docker)
+3. [Configure the RoleBot menu.json](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#configure-rolebot-menujson)
+4. [Running the bot in Docker](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-in-docker)
+5. [Running the bot in Kubernetes](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-in-kubernetes)
+6. [Running the bot locally](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-locally)
+7. [Build from source](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#build-the-container-from-source)
+  
 
 ## Discord Developer Portal
 One of the first steps to do before you even get started:
@@ -80,7 +85,7 @@ AUTO_ROLES = Enrolled,Fun,tf2
 # Poll settings
 # Enable or Disable Polls, true/false
 POLL_ENABLE = false
-# We are not allowed to redistribute fonts, please provide your own in the data folder. (TrueType/.ttf only!)
+# We have supplied the Helvetica font, please provide your own in the data folder if you wish. (TrueType/.ttf only!)
 # Font Regular (default = Helvetica.ttf)
 POLL_FONT_REGULAR = Helvetica.ttf
 # Font Bold (default = Helvetica-Bold-Font.ttf)
@@ -89,7 +94,7 @@ POLL_FONT_BOLD = Helvetica-Bold-Font.ttf
 POLL_FONT_SCALE = 10
 ```
 
-## Text-Channel subscriptions (SelfRole) config
+## Configure the RoleBot menu.json
 The bot requires a configuration file (JSON) to know which role is bound to which text-channel. We've supplied an example in `./clanbotjas/data/menu.json.example`.
 > Note, if you are running with the container option, please populate this file in the container's volume before starting the bot.
 
@@ -98,6 +103,7 @@ The bot requires a configuration file (JSON) to know which role is bound to whic
 
 ### An example menu.json
 In the example we have two categories, `Games` and `Chatrooms`. Each category has two channels joined by a role. If any of these channels and/or roles don't exist when the bot is started, they will be automatically created. Further administration can be done from within Discord and will be saved to menu.json by the bot.
+> Please keep in mind that these names must follow the same rules as the Discord client follows, so no spaces for titles/role names and no upper-case for titles. Roles can use upper-case. Category titles can use both upper- and lower-case and will be converted by the Discord client to all upper-case, however, the backend is still case-sensitive based on the actual input!
 ```json
 [
     {
@@ -123,6 +129,10 @@ In the example we have two categories, `Games` and `Chatrooms`. Each category ha
             {
                 "title": "general",
                 "role": "general"
+            },
+            {
+                "title": "offtopic",
+                "role": "offtopic"
             }
         ]
     }
@@ -133,17 +143,54 @@ In the example we have two categories, `Games` and `Chatrooms`. Each category ha
 We've chosen to use Docker Compose to manage the settings and runtime of the container. All you really need to get started and run the bot are the following files from the repository:
 - docker-compose.yml
 - .env.example
-- clanbotjas/data/menu.json.example
+- files inside clanbotjas/data/
 
 1. Edit the `docker-compose.yml` file and make sure to replace `/opt/discord/ClanBotJas/clanbotjas/data:/clanbotjas/data` with `/your/path/to/data:clanbotjas/data`
-2. Rename `.env.example` to `.env` and keep it in the same folder as the docker-compose.yml
-3. Configure the bot with your values
+2. Rename `.env.example` to `.env` and keep it in the same folder as the `docker-compose.yml`
+3. Configure the bot with your values in the `.env` file.
 > If you are having trouble finding ID's of all objects, enable Developer mode in Discord. This will allow you to right click -> Copy ID on all objects.
 4. Rename `menu.json.example` to `menu.json`.
 5. Replace the sample entries with your own categories, channels and roles.
-6. Move the file into the folder you set in the `docker-compose.yml` `volumes:`
+6. Copy/Move the eveything from the `clanbotjas/data` folder into the path you configured in step 1.
 7. Run `docker-compose up -d` from the commandline in the same folder your `docker-compose.yml` and `.env` reside.
 8. The bot should now be online in your Discord server!
 
+## Running the bot in Kubernetes
+If you are running a Kubernetes cluster, we've supplied some example files in the repository under the folder `kubernetes`. You will need te following files from the repo to deploy to Kubernetes:
+- files inside the kubernetes folder
+- files inside clanbotjas/data/
+
+1. Go into the Kubernetes folder, you will find 4 yaml files.
+2. Open `clanbotjas-env.yaml`.
+3. This file creates the configMap for the application, replace all values and save.
+> If you are having trouble finding ID's of all objects, enable Developer mode in Discord. This will allow you to right click -> Copy ID on all objects.
+4. Open `clanbotjas-pv.yaml`.
+5. In the example, we use an NFS server for persistent storage. Please replace this with your own storage provider if necessary.
+  - If you are using NFS, replace the path: `/mnt/path/to/clanbotjas` with your own NFS folder mount location.
+  - Also make sure to enter your NFS server address.
+6. Go to the `clanbotjas/data/` folder and rename `menu.json.example` to `menu.json`.
+7. Replace the sample entries with your own categories, channels and roles.
+8. Copy all files from the `clanbotjas/data` folder into the Kubernetes volume location.
+6. (Optional) create a new namespace if you want to. `kubectl create namespace <name>`
+7. Apply the `kubernetes` folder. `kubectl apply -f kubernetes -n yournamespace`
+8. The bot should now be online in your Discord server!
+
 ## Running the bot locally
-Coming soon!
+It's also possible to run the bot as a standalone Python application on your computer.
+Make sure you have Python 3.9 or later installed.
+
+1. Run `git clone https://github.com/ClanBadJas/ClanBotJas.git` from the location you want to run the bot.
+2. cd into the `clanbotjas` folder and run `pip install -r requirements.txt` to install the dependencies.
+3. Configure the bot settings in `clanbotjas/data/.env`, you can copy the `.env.example` to `.env` to make it easy.
+> If you are having trouble finding ID's of all objects, enable Developer mode in Discord. This will allow you to right click -> Copy ID on all objects.
+4. Rename `menu.json.example` to `menu.json` in the same folder.
+5. Replace the sample entries with your own categories, channels and roles.
+6. Start the bot using `python cogmanager.py`
+7. The bot should now be online in your Discord server!
+
+## Build the container from source
+If you want to build the container from source, follow these steps:
+1. Run `git clone https://github.com/ClanBadJas/ClanBotJas.git` to download the repository.
+2. Make sure you are in the root of the project.
+3. Run `docker build -t <username>/<repository>:[version] .` to build the container, dont'forget the trailing dot.
+4. The image is now ready to be pushed or used locally.
