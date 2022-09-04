@@ -1,7 +1,7 @@
 ## Contents
 1. [Discord Developer Portal](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#discord-developer-portal)
 2. [Configure the bot .env](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#configure-the-bot-env)
-3. [Configure the RoleBot menu.json](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#configure-rolebot-menujson)
+3. [Configure the RoleBot menu.json](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#configure-the-rolebot-menujson)
 4. [Running the bot in Docker](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-in-docker)
 5. [Running the bot in Kubernetes](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-in-kubernetes)
 6. [Running the bot locally](https://github.com/ClanBadJas/ClanBotJas/wiki/Getting-Started#running-the-bot-locally)
