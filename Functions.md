@@ -64,7 +64,7 @@ AUTO_ROLES = Enrolled,Fun,tf2
 ## Polls
 ![Poll](https://github.com/ClanBadJas/ClanBotJas/blob/master/docs/screenshots/Poll.png)
 
-ClanBotJas has the ability to set up Polls using the interative drop-down menu's and generate a fancy image showing the results when the poll is closed. A tally is kept current in an embed to see the vote count. As soon as the poll closes, the embed is frozen and shows the final counts. Up to 10 voting options can be set and the polls can be configured in "Percentage" or "Cumulative" mode. In "Percentage" mode, all options together add up to 100%, used for gauging interest and finding a single best option/winner. "Cumulative" mode gathers interest per option and shows what percent of users chose that option, usually people are allowed to choose multiple options and the outcome can have multiple winners.
+ClanBotJas has the ability to set up Polls using the interative drop-down menu's and generate a fancy image showing the results when the poll is closed. A tally is kept current in an embed to see the vote count. As soon as the poll closes, the embed is frozen and shows the final counts. Up to 10 voting options can be set and the polls can be configured in "Cumulative" or "Respondent" mode. In "Cumulative" mode, all options together add up to 100%, used for gauging interest and finding a single best option/winner. "Respondent" mode gathers interest per option and shows what percent of users chose that option, usually people are allowed to choose multiple options and the outcome can have multiple winners.
 
 The Poll settings can be configured using the following .env variables:
 ```env
