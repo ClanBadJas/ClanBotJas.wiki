@@ -1,9 +1,9 @@
 ## /createpoll
 `/createpoll` `description[txt]` `max_values[1-10]` `percentage_mode[cumulative/respondent]` `option0-9[txt]`
 
-Example, going through the slash command options shows as []:
+Example, each slash-command option shows as [option: input]:
 ```
-/createpoll [description: Select your favorite fruit] [max_values:1] [percentage_mode: cumulative] [option0: Apple] [option1: Pear]
+/createpoll [description: Select your favorite fruit] [max_values: 1] [percentage_mode: cumulative] [option0: Apple] [option1: Pear]
 ```
 Will create a poll asking users to select their favorite fruit, the users can select a single answer, either Apple or Pear. The results will be calculated to show a single winning option.
 
@@ -19,7 +19,7 @@ Will create a poll asking users to select the dates on which they are available,
 Returns the ID of the user sending the command (Ephemeral message, only the user can see the reply)
 
 ## /load
-`/load` `cog:[commands/voicechannelbot/rolebot/pollbot/autorole`
+`/load` `cog:[commands/voicechannelbot/rolebot/pollbot/autorole]`
 
 Loads a cog using the cogmanager. Will only list cogs enabled in the .env config. This will effectively start mentioned cog's functionality.
 
